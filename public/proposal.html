@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>پیشنهاد فنی و مالی سامانه جامع مدیریت HSE | کارن سافت</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --brand: #16866f;
+        --brand-dark: #0f6856;
+        --brand-soft: #eaf6f1;
+        --ink: #1b2b25;
+        --muted: #5d6f68;
+        --line: #d9e5df;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        margin: 0;
+        padding: 24px 16px 48px;
+        font-family: "Vazirmatn", Tahoma, system-ui, sans-serif;
+        color: var(--ink);
+        background: #edf3f0;
+        line-height: 1.85;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .top-bar {
+        max-width: 940px;
+        margin: 0 auto 16px;
+        background: #16332b;
+        color: #fff;
+        border-radius: 14px;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        box-shadow: 0 12px 30px rgba(15, 42, 34, 0.16);
+      }
+      .top-bar-info {
+        font-size: 12px;
+      }
+      .top-bar-info b {
+        color: #6ee7b7;
+      }
+      .top-bar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .bar-btn {
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        border: 0;
+        border-radius: 9px;
+        padding: 8px 14px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .bar-btn.primary {
+        background: #1da588;
+        color: #fff;
+      }
+      .bar-btn.edit {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+      }
+      .bar-btn.edit.active {
+        background: #f59e0b;
+        color: #111827;
+      }
+      .bar-btn.demo {
+        background: #ffffff;
+        color: #135d4d;
+      }
+      .document {
+        max-width: 940px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 34px 38px;
+        box-shadow: 0 20px 54px rgba(17, 45, 36, 0.07);
+      }
+      .document[contenteditable="true"] {
+        outline: 3px dashed #f59e0b;
+        outline-offset: 4px;
+      }
+      .letterhead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding-bottom: 20px;
+        border-bottom: 2.5px solid var(--brand);
+        margin-bottom: 22px;
+      }
+      .lh-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .lh-mark {
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+        background: var(--brand);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .lh-right h1 {
+        margin: 0;
+        font-size: 21px;
+        letter-spacing: -0.4px;
+        color: #113e33;
+      }
+      .lh-right h1 span {
+        color: var(--brand);
+      }
+      .lh-right p {
+        margin: 3px 0 0;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .lh-meta {
+        background: #f7fbf9;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 11px;
+        min-width: 225px;
+      }
+      .lh-meta div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .lh-meta span {
+        color: var(--muted);
+      }
+      .hero-banner {
+        background: linear-gradient(135deg, #125c4c, #16866f);
+        color: #fff;
+        border-radius: 13px;
+        padding: 20px 24px;
+        margin-bottom: 24px;
+      }
+      .hero-banner small {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.16);
+        padding: 3px 10px;
+        border-radius: 99px;
+        font-size: 10.5px;
+        margin-bottom: 8px;
+      }
+      .hero-banner h2 {
+        margin: 0 0 6px;
+        font-size: 19px;
+      }
+      .hero-banner p {
+        margin: 0;
+        font-size: 12px;
+        opacity: 0.94;
+      }
+      .intro-box {
+        background: #fafcfb;
+        border-right: 4px solid var(--brand);
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        margin-bottom: 24px;
+      }
+      h3.sec-title {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 15.5px;
+        color: #124e40;
+        margin: 28px 0 12px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid #e3ede8;
+      }
+      h3.sec-title .num {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: var(--brand-soft);
+        color: var(--brand);
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11.5px;
+        margin-bottom: 16px;
+      }
+      th {
+        background: #16866f;
+        color: #fff;
+        padding: 9px 11px;
+        text-align: right;
+        font-weight: 600;
+        border: 1px solid #12715d;
+      }
+      td {
+        padding: 8px 11px;
+        border: 1px solid #dce6e1;
+        vertical-align: top;
+      }
+      tr:nth-child(even) td {
+        background: #f9fcfa;
+      }
+      .badge-ok {
+        display: inline-block;
+        background: #e7f7f0;
+        color: #13755e;
+        font-weight: 700;
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 99px;
+        white-space: nowrap;
+      }
+      .arch-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 11px;
+        margin-bottom: 16px;
+      }
+      .arch-card {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: #fbfdfc;
+      }
+      .arch-card b {
+        display: block;
+        font-size: 12px;
+        color: #145e4d;
+        margin-bottom: 4px;
+      }
+      .arch-card p {
+        margin: 0;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin: 14px 0 18px;
+      }
+      .price-card {
+        border: 1.5px solid var(--line);
+        border-radius: 13px;
+        padding: 18px 20px;
+        background: #fff;
+      }
+      .price-card.featured {
+        border-color: var(--brand);
+        background: linear-gradient(180deg, #f4fbf8 0%, #ffffff 42%);
+      }
+      .price-tag-top {
+        display: inline-block;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 99px;
+        background: var(--brand-soft);
+        color: var(--brand);
+        margin-bottom: 8px;
+      }
+      .price-card h4 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        color: #123f34;
+      }
+      .price-amount {
+        font-size: 21px;
+        font-weight: 800;
+        color: var(--brand-dark);
+        margin: 10px 0 4px;
+      }
+      .price-amount small {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .price-sub {
+        font-size: 11px;
+        color: #475952;
+        background: #f5f9f7;
+        border-radius: 8px;
+        padding: 7px 10px;
+        margin: 8px 0 10px;
+      }
+      .price-card ul {
+        margin: 0;
+        padding-right: 18px;
+        font-size: 11.5px;
+      }
+      .price-card li {
+        margin-bottom: 4px;
+      }
+      .trial-callout {
+        border: 1.5px solid #9fd8c4;
+        background: #f2faf6;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-top: 14px;
+        font-size: 12px;
+      }
+      .trial-callout b {
+        color: #115c4b;
+      }
+      .sig-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 28px;
+        page-break-inside: avoid;
+      }
+      .sig-cell {
+        border: 1px dashed #b9ccc4;
+        border-radius: 10px;
+        padding: 14px 16px 44px;
+        font-size: 11.5px;
+        background: #fcfefd;
+      }
+      .foot-note {
+        margin-top: 22px;
+        padding-top: 12px;
+        border-top: 1px solid #e4ede8;
+        display: flex;
+        justify-content: space-between;
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+      @media (max-width: 720px) {
+        .document {
+          padding: 20px 16px;
+        }
+        .letterhead,
+        .foot-note {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .arch-grid,
+        .pricing-grid,
+        .sig-row {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media print {
+        body {
+          background: #fff;
+          padding: 0;
+        }
+        .top-bar {
+          display: none !important;
+        }
+        .document {
+          box-shadow: none;
+          border: 0;
+          padding: 0;
+          max-width: none;
+        }
+        .document[contenteditable="true"] {
+          outline: none;
+        }
+        .page-break {
+          page-break-before: always;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <div class="top-bar-info">
+        <b>پروپوزال رسمی کارن سافت</b> — قبل از چاپ یا ذخیره PDF می‌توانید نام
+        کارفرما، تاریخ یا مبالغ را مستقیماً ویرایش کنید.
+      </div>
+      <div class="top-bar-actions">
+        <a class="bar-btn demo" href="/">ورود به نسخه آزمایشی زنده (۲۰ ماژول)</a>
+        <button
+          type="button"
+          id="editBtn"
+          class="bar-btn edit"
+          onclick="toggleEdit()"
+        >
+          ✎ ویرایش متن و مبالغ
+        </button>
+        <button type="button" class="bar-btn primary" onclick="window.print()">
+          چاپ / ذخیره PDF رسمی
+        </button>
+      </div>
+    </div>
+
+    <article id="proposalDoc" class="document">
+      <header class="letterhead">
+        <div class="lh-right">
+          <div class="lh-mark">
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <h1>گروه نرم‌افزاری <span>کارن سافت</span></h1>
+            <p>
+              طراحی و توسعه سامانه‌های تخصصی مهندسی، صنعتی و مدیریت یکپارچه HSE
+              · karen-soft.ir
+            </p>
+          </div>
+        </div>
+        <div class="lh-meta">
+          <div><span>شماره پیشنهاد:</span><b>KS-HSE-1405/204</b></div>
+          <div><span>تاریخ صدور:</span><b id="faDateCell">۱۴۰۵/۰۹/۰۹</b></div>
+          <div><span>اعتبار پیشنهاد:</span><b>۳۰ روز تقویمی</b></div>
+          <div><span>مخاطب محترم:</span><b>مدیریت محترم / واحد HSE</b></div>
+        </div>
+      </header>
+
+      <section class="hero-banner">
+        <small>پیشنهاد فنی، اجرایی و مالی (RFP Response)</small>
+        <h2>استقرار سامانه جامع مدیریت ایمنی، بهداشت حرفه‌ای و محیط زیست (کارن HSE)</h2>
+        <p>
+          پوشش کامل الزامات بیست‌گانه درخواستی، منطبق با استانداردهای ISO 45001،
+          ISO 14001 و ضوابط وزارت کار — تحت وب و موبایل (PWA)
+        </p>
+      </section>
+
+      <div class="intro-box">
+        <b>احتراماً؛</b> با سپاس از حسن توجه و ارسال شرح نیازمندی‌های آن مجموعه
+        محترم، به استحضار می‌رساند تمامی <b>۲۰ سرفصل عملیاتی و مدیریتی</b>
+        موردنیاز بررسی شده و در قالب سامانه یکپارچه <b>«کارن HSE»</b> طراحی و
+        آماده‌سازی گردیده است. در ادامه، مشخصات فنی، جدول پوشش قابلیت‌ها،
+        زمان‌بندی استقرار، برآورد هزینه راه‌اندازی و پشتیبانی و شرایط ارائه
+        نسخه آزمایشی تقدیم حضور می‌گردد.
+      </div>
+
+      <h3 class="sec-title">
+        <span class="num">۱</span> جدول تطبیق و پوشش کامل امکانات بیست‌گانه
+        موردنیاز
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 44px">ردیف</th>
+            <th style="width: 240px">امکان درخواستی کارفرما</th>
+            <th>شرح پیاده‌سازی در سامانه «کارن HSE»</th>
+            <th style="width: 95px">وضعیت</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>۱</td>
+            <td><b>داشبورد مدیریتی و آمار کلی HSE</b></td>
+            <td>نمای لحظه‌ای روزهای بدون حادثه، پرمیت‌های فعال، نرخ انطباق، نمودار روند حوادث/بازرسی‌ها و هشدارهای هوشمند سررسید.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۲</td>
+            <td><b>مدیریت اطلاعات پرسنل و پیمانکاران</b></td>
+            <td>پرونده کامل کارکنان و شرکت‌های پیمانکاری، گواهی تأیید صلاحیت ایمنی پیمانکاران، تعداد نفرات و وضعیت معاینات/آموزش.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۳</td>
+            <td><b>مجوزهای انجام کار (پرمیت - PTW)</b></td>
+            <td>کار در ارتفاع، کار گرم، فضای بسته، بتن‌ریزی، حفاری، برق/LOTO و باربرداری با چک‌لیست پیش‌نیاز، گازسنجی، ساعت اعتبار و چاپ فرم امضادار.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۴</td>
+            <td><b>ارزیابی ریسک و فرم‌های JSA</b></td>
+            <td>ماتریس تعاملی ۵×۵ (احتمال × شدت = RPN)، رنگ‌بندی ریسک اولیه و باقی‌مانده و فرم گام‌به‌گام تحلیل ایمنی شغلی (JSA).</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۵</td>
+            <td><b>ثبت حوادث، شبه‌حوادث و پیگیری</b></td>
+            <td>ثبت حوادث (LTI/FAC)، شبه‌حوادث (Near Miss) و شرایط ناایمن، تحلیل علت ریشه‌ای، مستند تصویری و ارجاع یک‌کلیکی به CAPA.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۶</td>
+            <td><b>بازرسی‌های روزانه، هفتگی و ماهانه</b></td>
+            <td>چک‌لیست‌های دوره‌ای، ثبت مستقیم عکس از دوربین موبایل در کارگاه، امتیازدهی انطباق درصدی و شرح نواقص.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۷</td>
+            <td><b>مدیریت تجهیزات حفاظت فردی (PPE)</b></td>
+            <td>مدیریت موجودی انبار، نقطه سفارش، استاندارد تجهیز، ثبت تحویل به پرسنل و یادآور تاریخ تعویض دوره‌ای.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۸</td>
+            <td><b>آموزش‌های ایمنی و سوابق کارکنان</b></td>
+            <td>ثبت دوره‌های بدو استخدام و تخصصی، نفر-ساعت آموزشی، گواهی‌نامه‌ها و هشدار تمدید دوره‌های منقضی‌شونده.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۹</td>
+            <td><b>کپسول‌های آتش‌نشانی و تاریخ شارژ</b></td>
+            <td>شناسنامه‌گذاری کپسول‌ها و فایرباکس‌ها، وضعیت گیج فشار، شمارشگر معکوس روزهای مانده تا شارژ و تمدید سریع دوره‌ای.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۱۰</td>
+            <td><b>بهداشت حرفه‌ای و معاینات طب کار</b></td>
+            <td>پرونده معاینات ادواری/بدو استخدام، محدودیت‌های پزشکی و سنجش عوامل زیان‌آور (صدا، روشنایی، تنش حرارتی، گردوغبار).</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۱۱</td>
+            <td><b>مواد شیمیایی و برگه‌های ایمنی (SDS)</b></td>
+            <td>بانک مواد شیمیایی، کد CAS، کلاس خطر GHS، PPE الزامی، واکنش در برابر نشت و پیوست برگه‌های اطلاعات ایمنی فارسی.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۱۲</td>
+            <td><b>پسماند، پساب و الزامات زیست‌محیطی</b></td>
+            <td>ثبت تفکیک پسماند عادی و ویژه صنعتی، شماره مانیفست تحویل به پیمانکار مجاز و نتایج آنالیز آزمایشگاه معتمد پساب.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۱۳</td>
+            <td><b>شرایط اضطراری، مانورها و امداد</b></td>
+            <td>برنامه‌ریزی مانورهای عملیاتی، ثبت زمان واکنش و تخلیه، درس‌آموخته‌ها و بازدید جعبه کمک‌های اولیه و تجهیزات امدادی.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۱۴</td>
+            <td><b>تعریف و پیگیری اقدامات اصلاحی (CAPA)</b></td>
+            <td>تعیین مسئول مستقیم، مهلت رفع نقص، درصد پیشرفت، هشدار خودکار تأخیر و صحه‌گذاری نهایی اثربخشی توسط مسئول HSE.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۱۵</td>
+            <td><b>ثبت و نگهداری مستندات، تصاویر و فایل‌ها</b></td>
+            <td>مرکز کنترل اسناد (DMS)، بارگذاری عکس و فایل در تمامی فرم‌ها به همراه گالری تجمیعی تصاویر کارگاهی.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۱۶</td>
+            <td><b>گزارش‌های روزانه، هفتگی، ماهانه و سالانه</b></td>
+            <td>موتور گزارش‌ساز تحلیلی در ۴ بازه زمانی با تجمیع خودکار آمار زیرسامانه‌ها، نفر-ساعت کارکرد و خلاصه مدیریتی.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۱۷</td>
+            <td><b>خروجی PDF و Excel با لوگو و مشخصات</b></td>
+            <td>بارگذاری لوگوی شرکت و چاپ رسمی فرم‌ها و گزارش‌ها در قالب PDF استاندارد A4 (با جدول ایزو و محل امضا) و فایل Excel راست‌چین.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۱۸</td>
+            <td><b>سطح دسترسی مجزا برای ۴ گروه کاربری</b></td>
+            <td>ماتریس دسترسی مجزا (RBAC) برای «مسئول HSE»، «مدیران»، «سرپرستان» و «پیمانکاران» بر اساس مشاهده، ثبت، تأیید و حذف.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۱۹</td>
+            <td><b>جست‌وجوی سریع و آرشیو سوابق</b></td>
+            <td>جست‌وجوی آنی سراسری (⌘K) در تمام ماژول‌ها و قابلیت بایگانی امن (Archive) و بازیابی سوابق بدون حذف فیزیکی تاریخچه.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+          <tr>
+            <td>۲۰</td>
+            <td><b>تهیه نسخه پشتیبان منظم از اطلاعات</b></td>
+            <td>زمان‌بندی پشتیبان‌گیری منظم (روزانه/هفتگی/ماهانه)، سرویس Cron خودکار سروری و خروجی/بازیابی یکپارچه کل اطلاعات.</td>
+            <td><span class="badge-ok">آماده در دمو</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-break"></div>
+
+      <h3 class="sec-title">
+        <span class="num">۲</span> پیشنهاد فنی و معماری نرم‌افزار
+      </h3>
+      <div class="arch-grid">
+        <div class="arch-card">
+          <b>رابط کاربری وب و موبایل (PWA)</b>
+          <p>
+            مبتنی بر React با طراحی کاملاً فارسی و راست‌چین؛ قابل نصب روی گوشی‌های
+            اندروید، iOS و تبلت بازرسان کارگاه بدون نیاز به استور و مجهز به کش
+            آفلاین.
+          </p>
+        </div>
+        <div class="arch-card">
+          <b>هسته سرور و پایگاه داده رابطه‎ای</b>
+          <p>
+            لایه API امن و نسخه‌بندی‌شده (Node.js / NestJS) متصل به پایگاه داده
+            PostgreSQL با ثبت کامل رویدادهای ممیزی (Audit Log) و عدم حذف سخت
+            سوابق ایمنی.
+          </p>
+        </div>
+        <div class="arch-card">
+          <b>امنیت، فایل‌ها و پشتیبان‌گیری</b>
+          <p>
+            احراز هویت رمزنگاری‌شده (JWT / HTTPS)، کنترل دسترسی لایه‌ای (RBAC)،
+            ذخیره‌سازی امن تصاویر فشرده‌شده و پشتیبان‌گیری خودکار زمان‌بندی‌شده
+            شبانه.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="sec-title">
+        <span class="num">۳</span> زمان‌بندی طراحی، بومی‌سازی و اجرا
+      </h3>
+      <p style="font-size: 12px; margin: 0 0 10px">
+        با توجه به آماده بودن هسته اصلی و ماژول‌های بیست‌گانه در «کارن HSE»، زمان
+        استقرار بسیار کوتاه بوده و ریسک تأخیر پروژه نزدیک به صفر است:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>فاز اجرایی</th>
+            <th>شرح فعالیت‌ها</th>
+            <th>نسخه ابری (سریع)</th>
+            <th>نسخه اختصاصی سرور کارفرما</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>فاز ۱: شناخت و تطبیق</b></td>
+            <td>بررسی کدینگ فرم‌های فعلی کارفرما، چارت پروژه‌ها، لوگو و ماتریس سطوح دسترسی</td>
+            <td>۲ روز کاری</td>
+            <td>۵ روز کاری</td>
+          </tr>
+          <tr>
+            <td><b>فاز ۲: زیرساخت و پایگاه داده</b></td>
+            <td>آماده‌سازی سرور، راه‌اندازی PostgreSQL، فضای ذخیره‌سازی فایل و سرویس بکاپ خودکار</td>
+            <td>۱ روز کاری</td>
+            <td>۵ روز کاری</td>
+          </tr>
+          <tr>
+            <td><b>فاز ۳: پیکربندی و بومی‌سازی</b></td>
+            <td>تنظیم اختصاصی هر ۲۰ ماژول، فرم‌های چاپی PDF/Excel و تعریف حساب مدیران و پیمانکاران</td>
+            <td>۳ روز کاری</td>
+            <td>۱۰ روز کاری</td>
+          </tr>
+          <tr>
+            <td><b>فاز ۴: تست پذیرش (UAT)</b></td>
+            <td>ورود اطلاعات پایه (پرسنل، کپسول‌ها، مواد شیمیایی) و تست عملیاتی در سایت</td>
+            <td>۲ روز کاری</td>
+            <td>۵ روز کاری</td>
+          </tr>
+          <tr>
+            <td><b>فاز ۵: آموزش و بهره‌برداری</b></td>
+            <td>برگزاری کارگاه آموزشی تفکیکی (مسئول HSE، سرپرستان و پیمانکاران) و تحویل مستندات</td>
+            <td>۲ روز کاری</td>
+            <td>۵ روز کاری</td>
+          </tr>
+          <tr>
+            <td colspan="2"><b>مجموع زمان کل تحویل و راه‌اندازی عملیاتی</b></td>
+            <td><b>۷ تا ۱۰ روز کاری</b></td>
+            <td><b>۲۵ تا ۳۰ روز کاری (۴ تا ۶ هفته)</b></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sec-title">
+        <span class="num">۴</span> برآورد هزینه راه‌اندازی و پشتیبانی
+      </h3>
+      <p style="font-size: 12px; margin: 0 0 8px">
+        به منظور انعطاف‌پذیری کامل با سیاست فناوری اطلاعات آن مجموعه، پیشنهاد
+        مالی در <b>دو مدل استقرار (ابری و سرور اختصاصی کارفرما)</b> تقدیم
+        می‌گردد:
+      </p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <span class="price-tag-top">گزینه اول · راه‌اندازی سریع ابری</span>
+          <h4>پکیج ابری سازمانی (Cloud / SaaS اختصاصی)</h4>
+          <div class="price-amount">
+            ۲۸,۰۰۰,۰۰۰ <small>تومان (هزینه راه‌اندازی اولیه)</small>
+          </div>
+          <div class="price-sub">
+            <b>هزینه میزبانی ابری، نگهداری و پشتیبانی:</b> ماهانه ۳,۹۰۰,۰۰۰ تومان
+            (یا سالانه ۳۹,۰۰۰,۰۰۰ تومان)
+          </div>
+          <ul>
+            <li>فعال‌سازی کامل هر ۲۰ زیرسامانه بدون نیاز به تهیه سرور داخلی</li>
+            <li>دامنه امن اختصاصی HTTPS و اپلیکیشن موبایل (PWA)</li>
+            <li>فضای ابری مستندات و تصاویر + پشتیبان‌گیری خودکار روزانه</li>
+            <li>تعریف تا ۲۵ کاربر هم‌زمان (امکان ارتقای نامحدود)</li>
+            <li>شامل بومی‌سازی سربرگ گزارش‌ها و جلسه آموزش آنلاین کارشناسان</li>
+          </ul>
+        </div>
+
+        <div class="price-card featured">
+          <span class="price-tag-top">گزینه دوم · پیشنهادی سازمان‌ها و صنایع</span>
+          <h4>لایسنس دائمی و نصب روی سرور کارفرما (On-Premise)</h4>
+          <div class="price-amount">
+            ۹۸,۰۰۰,۰۰۰ <small>تومان (لایسنس دائمی و استقرار کامل)</small>
+          </div>
+          <div class="price-sub">
+            <b>پشتیبانی:</b> ۳ ماه گارانتی رایگان پس از تحویل + قرارداد پشتیبانی
+            سالانه معادل ۲۰٪ (۱۹,۶۰۰,۰۰۰ تومان در سال)
+          </div>
+          <ul>
+            <li>نصب روی سرور داخلی یا دیتاسنتر اختصاصی کارفرما با مالکیت ۱۰۰٪ داده</li>
+            <li>تعریف <b>کاربران، سرپرستان و پیمانکاران نامحدود</b> در سازمان</li>
+            <li>سفارشی‌سازی گردش‌کار پرمیت‌ها و کدینگ فرم‌های ایزو مطابق استاندارد شرکت</li>
+            <li>تنظیم سرویس پشتیبان‌گیری منظم خودکار روی ذخیره‌ساز کارفرما</li>
+            <li>شرایط پرداخت مرحله‌ای: ۴۰٪ پیش‌پرداخت · ۴۰٪ نصب آزمایشی · ۲۰٪ تحویل نهایی</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sec-title">
+        <span class="num">۵</span> شرح خدمات پشتیبانی و توافق‌نامه سطح خدمات
+        (SLA)
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>سرفصل خدمات پشتیبانی</th>
+            <th>تعهد اجرایی کارن سافت</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>رفع خطا و پایداری سامانه</b></td>
+            <td>پاسخ‌گویی به موارد اضطراری زیر ۴ ساعت کاری و رفع باگ‌های احتمالی بدون هزینه مازاد</td>
+          </tr>
+          <tr>
+            <td><b>به‌روزرسانی‌های ادواری</b></td>
+            <td>دریافت رایگان کلیه ارتقاهای امنیتی و بهبودهای عملکردی زیرسامانه‌ها در طول دوره قرارداد</td>
+          </tr>
+          <tr>
+            <td><b>پایش نسخه پشتیبان (Backup)</b></td>
+            <td>کنترل صحت عملکرد پشتیبان‌گیری منظم خودکار و تست دوره‌ای بازگردانی اطلاعات (Restore Test)</td>
+          </tr>
+          <tr>
+            <td><b>آموزش و راهنمایی کاربران</b></td>
+            <td>پشتیبانی تلفنی، تیکتینگ و ریموت + ویدئوهای آموزشی کوتاه برای پرسنل یا پیمانکاران جدیدالورود</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sec-title">
+        <span class="num">۶</span> شرایط ارائه نسخه آزمایشی (دمو رایگان)
+      </h3>
+      <div class="trial-callout">
+        <p style="margin: 0 0 8px">
+          <b>۱. دسترسی فوری و رایگان ۱۴ روزه:</b> نسخه آزمایشی تعاملی سامانه
+          <b>«کارن HSE»</b> هم‌اکنون شامل هر ۲۰ ماژول درخواستی (پرمیت، JSA،
+          حوادث، بازرسی عکس‌دار، PPE، کپسول‌های آتش‌نشانی، طب کار، SDS، پسماند،
+          شرایط اضطراری، خروجی PDF/Excel با لوگو و تغییر زنده ۴ نقش کاربری)
+          <b>بدون نیاز به پیش‌پرداخت</b> آماده بررسی تیم محترم HSE و مدیریت آن
+          شرکت می‌باشد.
+        </p>
+        <p style="margin: 0">
+          <b>۲. جلسه پرزنت تخصصی آنلاین / حضوری:</b> تیم فنی کارن سافت آماده
+          برگزاری یک جلسه ۴۵ دقیقه‌ای دمو جهت نمایش زنده سناریوهای واقعی کارگاه
+          شما و ثبت لوگوی آزمایشی شرکت روی خروجی‌های PDF و Excel است. همچنین در
+          صورت عقد قرارداد، کلیه اطلاعات پایه ثبت‌شده در دوره آزمایشی به نسخه
+          اصلی منتقل خواهد شد.
+        </p>
+      </div>
+
+      <div class="sig-row">
+        <div class="sig-cell">
+          <b>تقدیم‌کننده پیشنهاد: گروه نرم‌افزاری کارن سافت</b>
+          <br />
+          مدیریت فنی و توسعه محصول — karen-soft.ir
+          <br />
+          <small style="color: #64748b">مهر و امضای مجری</small>
+        </div>
+        <div class="sig-cell">
+          <b>تأیید و انتخاب پکیج توسط کارفرمای محترم</b>
+          <br />
+          پکیج انتخابی: ☐ نسخه ابری &nbsp;&nbsp; ☐ نسخه سرور اختصاصی
+          <br />
+          <small style="color: #64748b">نام، سمت، تاریخ، مهر و امضا</small>
+        </div>
+      </div>
+
+      <footer class="foot-note">
+        <span>کلیه مبالغ به تومان بوده و کسورات قانونی/ارزش افزوده در صورت درخواست فاکتور رسمی مطابق ضوابط محاسبه می‌گردد.</span>
+        <span>کارن سافت · karen-soft.ir</span>
+      </footer>
+    </article>
+
+    <script>
+      document.getElementById("faDateCell").textContent =
+        new Intl.DateTimeFormat("fa-IR", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }).format(new Date());
+
+      function toggleEdit() {
+        const doc = document.getElementById("proposalDoc");
+        const btn = document.getElementById("editBtn");
+        const next = doc.getAttribute("contenteditable") !== "true";
+        doc.setAttribute("contenteditable", next ? "true" : "false");
+        btn.classList.toggle("active", next);
+        btn.textContent = next
+          ? "✓ پایان ویرایش و قفل متن"
+          : "✎ ویرایش متن و مبالغ";
+      }
+    </script>
+  </body>
+</html>
