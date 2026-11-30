@@ -71,10 +71,6 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin || url.pathname === "/sw.js") return;
 
   if (request.mode === "navigate") {
-    if (url.pathname === "/proposal.html") {
-      event.respondWith(fetch(request));
-      return;
-    }
     event.respondWith(
       (async () => {
         try {

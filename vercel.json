@@ -1,10 +1,5 @@
 {
-  "rewrites": [
-    {
-      "source": "/((?!proposal\\.html|sw\\.js|manifest\\.webmanifest|icon.*|assets/).*)",
-      "destination": "/"
-    }
-  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/" }],
   "headers": [
     {
       "source": "/sw.js",

@@ -6,7 +6,6 @@ import {
   RotateCcw,
   CheckCircle2,
   Building2,
-  Printer,
   ShieldCheck,
 } from "lucide-react";
 import { DEFAULT_COMPANY_LOGO } from "../data/seedData";
@@ -151,15 +150,6 @@ export default function SettingsBackupView({
           </p>
         </div>
         <div className="head-buttons wrap-buttons">
-          <a
-            href="/proposal.html"
-            target="_blank"
-            rel="noreferrer"
-            className="btn secondary"
-            style={{ textDecoration: "none" }}
-          >
-            <Printer size={15} /> پروپوزال فنی و مالی (چاپ PDF)
-          </a>
           <button
             type="button"
             className="btn secondary"
